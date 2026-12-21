@@ -343,6 +343,41 @@ Every push to `main` is built, tested and deployed to [flagquiz.aossie.org](http
 
 ---
 
+## 🛠️ Development
+
+### Testing Your Changes
+
+Before opening a PR, make sure all of these pass:
+
+```bash
+npm run check   # Svelte + TypeScript type checking
+npm test        # unit tests (Vitest): selection algorithm, streaks, IndexedDB layer
+npm run build   # production build, including the PWA service worker
+```
+
+Then try your change in the browser with `npm run dev` (or `npm run build && npm run preview` to test the PWA/offline behaviour):
+
+- Check the page **never scrolls** at desktop sizes (e.g. 1280×720) and on a phone in landscape (e.g. 844×390). Use your browser's device toolbar.
+- Check both **light and dark** mode.
+- Check all three difficulty levels (3, 6 and 9 options).
+- If you change what is saved (the IndexedDB data in `src/lib/db.ts`, the player files or backups in `src/lib/transfer.ts`), players must never lose their progress:
+  1. First record a fixture of the **current** version in `src/lib/fixtures/` (`db-v<N>.json`, `export-v<N>.json`, `backup-v<N>.json`), ideally from the deployed app: play a little, then copy what DevTools → Application → IndexedDB shows, or a downloaded file.
+  2. Bump the version, add a migration (`upgrade()` in `db.ts`, or the import in `transfer.ts`) and document the new version in the comment above it.
+  3. Older files and databases must keep loading: `npm test` (`src/lib/compat.test.ts`) opens every fixture with the new code, and fails if a version has no fixture.
+  4. Never remove or rename a saved field without migrating it; prefer adding fields with defaults (`src/lib/users.ts`).
+
+### Code Style
+
+- The UI is for young children: prefer **icons over text**, keep text to a minimum, and give every icon-only button an `aria-label` and a `title`.
+- Use the AOSSIE brand: colours from the CSS variables in `src/app.css` (Golden Wallet `#FFCD00`, Baggy Green `#00843D`, `#121212`, `#FFFFFF`, `#7A7A7A`) and the Inter font. Do not hard-code new colours when a token exists.
+- Use Svelte 5 runes (`$state`, `$derived`, `$props`, `$effect`). Shared state lives in `src/lib/app.svelte.ts`.
+- Keep game logic in plain, testable TypeScript modules under `src/lib/` and add tests next to them (`*.test.ts`).
+- The app must stay **purely local**: no network requests at runtime, no analytics, no external fonts or CDNs.
+- Do not edit generated data by hand: change and re-run the scripts instead — `npm run fetch-countries` (`src/data/countries.ts`, `public/flags/`), `npm run fetch-capitals` (`src/data/capitals.ts`, `public/capitals/`, `public/credits.html`) and `npm run fetch-map` (`src/data/map.json`).
+- Every photo must be freely licensed and credited: keep the author, licence and source of each one (the capitals script does this for Wikimedia Commons).
+
+---
+
 ## 🙌 Contributing
 
 ⭐ Don't forget to star this repository if you find it useful! ⭐
