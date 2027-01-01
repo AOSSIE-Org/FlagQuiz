@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Flag Quiz (the App) is committed to protecting your privacy and providing a transparent and user-friendly experience.
+[TODO: Project Name] (the App) is committed to protecting your privacy and providing a transparent and user-friendly experience.
 
 This Privacy Policy explains how the App handles information when you use it.
 
@@ -18,15 +18,7 @@ Depending on the features you use and the permissions you grant, the App may acc
 * Information you provide directly to the App
 * Information generated through your use of the App
 * Device information or permissions required for specific features
-* The App stores only the following information, which you type or which is generated while playing:
-  * each player's name (or nickname), the colours and pattern of their custom flag, and their preferences (light/dark mode and difficulty);
-  * how many times each flag/country was guessed correctly or incorrectly in each game, used to choose which flags to show next;
-  * the dates on which the player played, used to show the streak of days played;
-  * the current and best number of rounds solved in a row without mistakes;
-  * which continents and how many of the most populous countries the player chose to practise;
-  * the total number of correct answers;
-  * device-wide settings: whether names are read aloud, whether sound effects play, and the maximum number of rounds in a row per player in multiplayer games.
-* The App does not request any device permissions (no location, camera, microphone, contacts or files).
+* [TODO: Add any project-specific information, such as location, health data, contacts, files, etc.]
 
 The information accessed by the App is used only for the purposes described in this Privacy Policy and to provide the functionality of the App.
 
@@ -38,10 +30,17 @@ Some features may not work if the permissions required for those features are no
 
 The App is designed to minimize the storage and transmission of personal information.
 
-All information is stored locally on your device, in your browser's IndexedDB storage, and is not uploaded to or maintained on any remote server.
+[TODO: choose the applicable option:]
+[-- TODO: Option A: Begin]
+All information is stored locally on your device and is not uploaded to or maintained on any remote server.
+[-- TODO: Option A: End]
 
-If you switch on the daily reminder (installed app only), the App asks your permission to show notifications. The reminder is created on your device by the App itself, from the data on your device; no push service, server or third party is involved, and nothing is sent anywhere. You can switch it off in the menu or in your device's notification settings. When a player starts playing, the App asks the browser to keep this storage persistent, so that the browser doesn't delete it on its own (for example when the device runs low on space). Your browser decides whether to grant this; Firefox may ask you.
-The App has no accounts, no backend and no analytics. After the App is loaded (or installed as a Progressive Web App), it works fully offline.
+[-- TODO: Option B: Begin]
+Any information stored in remote servers is limited to what is necessary for the App's functionality.
+The App stores the following information in servers: 
+* [TODO: which information is stored, where it is stored and why]
+* [TODO: which information is stored, where it is stored and why]
+[-- TODO: Option B: End]
 
 
 ## Data Sharing
@@ -50,11 +49,20 @@ The App does not sell your personal information.
 
 The App does not use personal information for targeted advertising.
 
-No information is shared with any third parties. All flags, photos and map data are part of the App and are loaded from the same place as the App itself; the credits page only links to the original photos on Wikimedia Commons.
+[TODO: choose the applicable option:]
+[-- TODO: Option A: Begin]
+No information is shared with any third parties.
+[-- TODO: Option A: End]
 
-The share button only shares the link to the App, using your device's share sheet (or copies the link to your clipboard). What happens next depends on the app you choose to share it with. No player information is included.
+[-- TODO: Option B: Begin]
+The App may communicate with third-parties when required to provide specific features. 
+Any information transmitted to such services is limited to what is necessary for the App's functionality. 
+The following is a list of third parties and the information that may be shared with them: 
+* [TODO: Third Party Name]: [TODO: information that is shared with that third party and for which feature]
+* [TODO: Third Party Name]: [TODO: information that is shared with that third party and for which feature]
 
-Country names are read aloud using the text-to-speech engine built into your browser or operating system, in the App's language. The App prefers voices installed on your device; if your browser only offers online voices for that language, your browser may send the name being spoken (never any personal information) to its speech service, under your browser's own privacy policy.
+Where a third-party processes information, its handling of that information is governed by its own privacy policy and terms of service.
+[-- TODO: Option B: End]
 
 
 ## Data Security
@@ -70,19 +78,20 @@ However, no method of electronic storage or transmission can be guaranteed to be
 Where information is stored locally, you can generally remove it by using the App's available data-clearing features, 
 clearing the data through your device settings, or uninstalling the App.
 
-No information is stored on servers, so there is nothing to request deletion of. A player and all their progress can be deleted in the App (the 🗑 button in the player selection, protected by a question only grown-ups can answer). To delete everything, clear the site data of the App in your browser settings (or uninstall the installed App).
+[TODO (add if applicable): Where information is stored on servers, you may request deletion of that information by TODO.]
 
 
 ## Data Export
 
-The App lets you export a player's data (name, custom flag, preferences, statistics and play dates) as a JSON file, and import such a file as a new player, for example to move to another device. Exported files are created and stored on your device, and you are responsible for protecting any files you choose to export or share. Imported files are read only on your device.
+The App may allow you to export information. Exported files are created and stored on your device, 
+and you are responsible for protecting any files you choose to export or share.
 
 
 ## Children's Privacy
 
 The App is not intended to knowingly collect personal information from children where such collection is prohibited by applicable law.
 
-The App is designed for children. It has no age requirement because it does not collect, transmit or share any personal information: a player's name and progress never leave the device. Parents and teachers may use a nickname instead of a real name.
+[TODO: If the project has specific age requirements, describe them here.]
 
 
 ## Free Access
@@ -90,7 +99,7 @@ The App is designed for children. It has no age requirement because it does not 
 The App aims to keep its core functionality accessible to users without 
 requiring mandatory subscriptions or payments to unlock essential features.
 
-The App is completely free and open source. It has no paid features, subscriptions, advertisements or in-app purchases.
+[TODO: If the project has paid features, subscriptions, or other monetization, describe them clearly here.]
 
 
 ## Changes to This Privacy Policy
