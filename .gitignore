@@ -157,7 +157,7 @@ acs-*.bib
 
 # knitr
 *-concordance.tex
-# Uncomment the next line if you use knitr and want to ignore its generated tikz files
+# TODO Uncomment the next line if you use knitr and want to ignore its generated tikz files
 # *.tikz
 *-tikzDictionary
 
@@ -324,12 +324,3 @@ TSWLatexianTemp*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
-node_modules
-
-## Node / Vite
-node_modules/
-dist/
-dev-dist/
-coverage/
-*.local
-.vite/
