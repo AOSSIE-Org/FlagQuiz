@@ -141,6 +141,10 @@ describe('pickRound', () => {
     expect(hardShare(0)).toBeCloseTo(0.5, 1);
     expect(hardShare(-3)).toBeLessThan(0.05);
   });
+
+  it('throws a RangeError when the candidate pool is empty', () => {
+    expect(() => pickRound([], new Map(), 1, 3)).toThrow(RangeError);
+  });
 });
 
 describe('applyFilter', () => {

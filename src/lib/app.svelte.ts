@@ -105,7 +105,17 @@ class AppState {
   playDays = $derived(this.user?.id !== undefined ? (this.playDaysById[this.user.id] ?? []) : []);
   dayStreak = $derived(streaks(this.playDays));
   /** Countries of the current game that can be asked, according to the current player's filter. */
-  pool = $derived(applyFilter(COUNTRIES.filter(availableIn(this.game)), this.user?.filter ?? DEFAULT_FILTER));
+  pool = $derived(this.poolFor(this.game));
+
+  /** Countries of `game` allowed by `filter`. */
+  poolFor(game: GameId, filter: CountryFilter = this.user?.filter ?? DEFAULT_FILTER): Country[] {
+    return applyFilter(COUNTRIES.filter(availableIn(game)), filter);
+  }
+
+  /** Whether `game` has at least one eligible country under the current player's filter. */
+  canPlay(game: GameId): boolean {
+    return this.poolFor(game).length > 0;
+  }
 
   #db: store.DB | null = null;
   #stats = new Map<number, PlayerStats>();
@@ -306,7 +316,14 @@ class AppState {
     this.user.filter = filter;
     this.#recent = [];
     void this.#saveUser(this.user);
-    if (this.phase === 'playing' && !this.banner) this.newRound();
+    if (this.phase === 'playing' && !this.banner) {
+      if (this.pool.length === 0) {
+        this.round = null;
+        this.phase = 'pickGame';
+        return;
+      }
+      this.newRound();
+    }
   }
 
   /** Light/dark mode applies to everyone playing. */
@@ -381,6 +398,7 @@ class AppState {
   // ---------------------------------------------------------------- games
 
   startGame(game: GameId): void {
+    if (!this.canPlay(game)) return;
     this.#session++;
     this.game = game;
     this.menuOpen = false;
@@ -400,6 +418,11 @@ class AppState {
   newRound(): void {
     if (!this.user) return;
     const pool = this.pool;
+    if (pool.length === 0) {
+      this.round = null;
+      if (this.phase === 'playing') this.phase = 'pickGame';
+      return;
+    }
     const { target, options } = pickRound(
       pool,
       this.statsFor(this.game),

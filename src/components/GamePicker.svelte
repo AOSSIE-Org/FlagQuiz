@@ -14,7 +14,13 @@
 
 <Modal label={t('chooseGame')} onclose={app.round ? () => (app.phase = 'playing') : undefined} wide>
   <div class="games">
-    <button class="game" onclick={() => start('flag')} aria-label={t('game.flag')} title={t('game.flag')}>
+    <button
+      class="game"
+      disabled={!app.canPlay('flag')}
+      onclick={() => start('flag')}
+      aria-label={t('game.flag')}
+      title={t('game.flag')}
+    >
       <span class="art">
         <span class="word"><Volume2 size="1em" aria-hidden="true" /> Aa</span>
         <span class="row">
@@ -24,7 +30,13 @@
       <span class="caption">{t('game.flag')}</span>
     </button>
 
-    <button class="game" onclick={() => start('country')} aria-label={t('game.country')} title={t('game.country')}>
+    <button
+      class="game"
+      disabled={!app.canPlay('country')}
+      onclick={() => start('country')}
+      aria-label={t('game.country')}
+      title={t('game.country')}
+    >
       <span class="art">
         <img class="big-flag" src="./flags/au.svg" alt="" />
         <span class="row">
@@ -34,7 +46,13 @@
       <span class="caption">{t('game.country')}</span>
     </button>
 
-    <button class="game" onclick={() => start('location')} aria-label={t('game.location')} title={t('game.location')}>
+    <button
+      class="game"
+      disabled={!app.canPlay('location')}
+      onclick={() => start('location')}
+      aria-label={t('game.location')}
+      title={t('game.location')}
+    >
       <span class="art">
         <img class="big-flag" src="./flags/jp.svg" alt="" />
         <span class="globe">
@@ -46,7 +64,13 @@
     </button>
 
     {#if paris}
-      <button class="game" onclick={() => start('capital')} aria-label={t('game.capital')} title={t('game.capital')}>
+      <button
+        class="game"
+        disabled={!app.canPlay('capital')}
+        onclick={() => start('capital')}
+        aria-label={t('game.capital')}
+        title={t('game.capital')}
+      >
         <span class="art">
           <img class="big-flag" src="./flags/fr.svg" alt="" />
           <span class="photos">
@@ -60,6 +84,7 @@
     {#if london}
       <button
         class="game"
+        disabled={!app.canPlay('capitalCountry')}
         onclick={() => start('capitalCountry')}
         aria-label={t('game.capitalCountry')}
         title={t('game.capitalCountry')}
@@ -105,9 +130,14 @@
   .game:nth-child(4) {
     grid-column: 2 / span 2;
   }
-  .game:hover {
+  .game:hover:not(:disabled) {
     transform: translateY(-3px);
     border-color: var(--gold);
+  }
+  .game:disabled {
+    opacity: 0.35;
+    filter: grayscale(0.8);
+    cursor: not-allowed;
   }
   .art {
     display: grid;

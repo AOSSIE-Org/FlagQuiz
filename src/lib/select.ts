@@ -118,6 +118,9 @@ export function pickRound<T extends { code: string }>(
   rng: Rng = Math.random,
   fillers: readonly T[] = pool,
 ): RoundPick<T> {
+  if (pool.length === 0) {
+    throw new RangeError('pickRound requires a non-empty pool');
+  }
   const w = (item: T) => weight(scoreOf(stats.get(item.code)), k);
   const recentSet = new Set(recent);
   const candidates = pool.filter((i) => !recentSet.has(i.code));
